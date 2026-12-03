@@ -133,3 +133,62 @@ Documentos-fonte fora deste repositório (Projeto "Harpia Educacional" no Claude
 - Impactos e restrições: aplicado a todas as telas `Relatorio_*`; os fluxos com prévia passaram a usar "Gerar Relatório"
   no lugar de "Visualizar". Botões de filtro (Pesquisar/Limpar) e de diálogo (Fechar/Cancelar/Confirmar) não fazem
   parte deste componente. Não altera contratos de API nem o manual do usuário.
+
+## D-014 — Relatório Receitas x Despesas: escopo, fontes de dados e menu
+- Data: 2026-11-25 · Status: **Proposta — regras de classificação aguardando confirmação do Rodrigo** ·
+  Origem: plano da tarefa (`voc-o-sunny-noodle.md`) + levantamento em `HarpiaDemo`/`HarpiaEncantado`
+- Contexto: novo relatório financeiro (form + PDF + Excel) que espelha o *Receitas x Despesas* do Mais Escola.
+  Antes de implementar, era preciso fixar o formulário, o layout, as fontes de dados e a entrada no menu.
+- Decisão (definida no escopo/plano):
+  - **Formulário** sem o campo *Conta*: **Imprimir** (*Somente esta Escola* / *Global*), **Ano/Seq.**, **Período**,
+    **Considerar a data** (*Pagamento* / *Disponibilização*), **Exibir** (*Receitas* / *Despesas* / *Ambos*),
+    **Considerar** (*Mensalidades* / *Outros Recebimentos* / *Contas a Pagar*), **Considerar Acréscimos
+    (Valores Complementares)**, **Considerar Parcelas Extras** e **Título**. Ações no padrão D-013:
+    **Exportar Excel**, **Imprimir** e **Gerar Relatório** (`SCRelatorioActions`).
+  - **Layout**: bloco **DESPESAS** agrupado por ano e bloco **RECEITAS** agrupado por ano/sequencial; colunas
+    **CTA, Descrição, Pagas, Vencidas, A Vencer, Total**; subtotal por grupo e total por bloco.
+  - **Fontes**: despesas = `Apagar` → `PlanoConta` (`ContaValorId`), com o filtro padrão de exclusão
+    (`Excluido = 0 AND (Parcelado = 0 OR Parcelado IS NULL)`); receitas = `Mensalidades`/`MensalidadesPagamento`
+    → `PlanosPagamento.ContaValorId`; acréscimos = `AlunosPeriodo.ContaValorComplementar01..06` (quando o
+    complementar teve valor pago); parcelas extras = `ParcelaExtra.ContaValorId`; outros recebimentos =
+    `OutrosRecebimentos.PlanoContaId`. Anti-duplicidade de parcelamento pela mesma regra de
+    `ReceitasOutrosRecebimentosService` (`whereNotExists`).
+  - **Data de disponibilização**: `COALESCE(DataDisponivel, DataBomPara, DataPagamento)` em mensalidades/outros;
+    `DataBomPara` em `Apagar`.
+  - **Global**: em *Global* (G) não se filtra `EmpresaId`; em *Somente esta Escola* (E) filtra-se a empresa do
+    header — mesmo critério de `ContasAPagarController` (`tipo != 'G'`).
+  - **Reaproveitamento**: `arredonda` e `hojeISO` (`PrevisaoFaturamentoService`); `agrupar`/`agruparReceitas` e
+    `diasEntre` (`ReceitasMensalidadesService`).
+  - **Contrato**: endpoint novo e aditivo `GET /relatorios/financeiro/receitas-despesas`; rota de tela
+    `/Relatorios/Financeiro/ReceitasDespesas` (lazy em `Routes.tsx`).
+  - **Menu**: o item já existe em `harpiademo` e `encantado` (`MenuId` 224) sob
+    *Relatórios > Financeiro > Fechamento Mensal*, porém sem `CaminhoCompleto` e **sem nenhum registro em
+    `PerfilMenu`** — ou seja, a tela não aparece para nenhum perfil. O ajuste é o script idempotente
+    `path-api/database/scripts/receitas_despesas_menu.sql`, que garante os grupos, corrige o item e libera
+    os perfis. **Script entregue, não executado.**
+- Pendências (regras ainda **não** confirmadas — não implementar por suposição):
+  1. Período × **Vencidas/A Vencer** (classificar pela data de hoje ou pelo fim do período).
+  2. **Ano/Seq.** vazio (todos os períodos letivos ou obrigatório).
+  3. **Global** no bloco de Receitas (todas as escolas ou todos os períodos letivos).
+  4. Conta dos **acréscimos, juros e multa** (conta do complementar × conta da mensalidade).
+  5. **Parcelas extras** (bloco Receitas na conta da parcela × Outros Recebimentos).
+  6. Valor de **Pagas** (líquido recebido × bruto da parcela).
+  7. **Resultado final** (exibir Receitas − Despesas ou só os totais dos blocos).
+  8. **Menu**: manter em *Fechamento Mensal* e liberar para todos os perfis.
+- Impactos e restrições: sem a execução do script (e sem a liberação em `PerfilMenu`) o relatório não aparece no
+  menu, mesmo com a rota publicada. As respostas das pendências entram como complemento desta entrada (nova
+  entrada ou atualização do status para `Ativa`), sem apagar o histórico.
+
+## D-015 — Padrão de rodapé de filtros em linha única nos relatórios PDF
+- Data: 2026-11-26 · Status: **Ativa** · Origem: pedido direto do Rodrigo
+- Contexto: padronizar a exibição dos filtros utilizados no fim dos relatórios PDF (em vez de blocos multi-linha
+  `FILTRO UTILIZADO:` com `<br/>` ou seções em grade `DADOS SELECIONADOS` com `keyvalue`).
+- Decisão: todos os relatórios PDF devem exibir os filtros utilizados em **formato de linha única**
+  (`font-size: 7pt`, alinhado à esquerda), separando pares `Rótulo: Valor` por ` | ` (`&nbsp;|&nbsp;`) e encerrando na
+  mesma linha com `Emitido por: <OPERADOR>` (referência: `src/templates/razao.ts` e
+  `src/templates/receitas_despesas.ts`). Exemplo:
+  `Filtros: Baixas: Todas | Operador: Todos | Classificado por: Ordem de lançamento | Abastece MeuCaixa: Não | Sangria: Não   Emitido por: EDUARDO`
+- Impactos e restrições: obrigatório em novos relatórios e em revisões de templates existentes (`harpia-ui/CLAUDE.md` e
+  `harpia-ui/.agents/rules/relatorios-rodape-filtros.md`). Templates existentes que ainda usam `DADOS SELECIONADOS`
+  (`inadimplentes.ts`, `lancamentos_entrada_caixa.ts`, `previsao_faturamento.ts`, `receitas_mensalidades.ts`,
+  `relacao_contas_a_pagar.ts`, `relacao_outros_recebimentos.ts`) podem ser migrados sob demanda.
