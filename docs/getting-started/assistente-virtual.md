@@ -40,6 +40,8 @@ ajudar?"*.
    sua própria pergunta no campo *"Como faço para..."*.
 4. Pressione **Enter** ou clique no botão de **enviar**.
 5. Leia a resposta e continue perguntando à vontade: a Talita mantém o fio da conversa.
+6. Para pedir suporte, clique em **Abrir chamado** no painel ou envie **"abrir chamado"**.
+   Preencha e envie o formulário; a Talita apenas o abre.
 
 *(Print sugerido: painel de conversa aberto com perguntas sugeridas.)*
 
@@ -60,6 +62,7 @@ O botão pode atrapalhar os botões da tela em que você está. Nesse caso:
 | **Botão flutuante da Talita** | Abre e fecha o painel de conversa |
 | **Perguntas sugeridas** | Envia uma pergunta pronta relacionada à tela atual |
 | **Enviar** | Envia a pergunta digitada |
+| **Abrir chamado** | Abre o formulário de suporte para você preencher e enviar |
 | **Fechar** | Fecha o painel (a conversa continua guardada) |
 | Arrastar o botão | Reposiciona o botão flutuante na tela |
 | Clique com o botão direito no botão | Devolve o botão ao canto original |
@@ -79,8 +82,8 @@ O botão pode atrapalhar os botões da tela em que você está. Nesse caso:
 ## Regras importantes
 
 - A Talita **só orienta sobre o uso do sistema**. Ela **não acessa dados da escola** (alunos,
-  notas, valores) e **não executa nenhuma operação** — não lança pagamento, não matricula, não
-  altera cadastro.
+  notas, valores) e não lança pagamentos, não matricula nem altera cadastros. Ela pode abrir o
+  formulário de chamado, mas quem preenche e envia é o usuário.
 - O botão **só aparece se a assistente estiver ativada** na instalação da sua escola. Se ele não
   estiver visível, o recurso não está habilitado — fale com o suporte.
 - O histórico da conversa vale para a **sessão atual**. Ao sair e entrar de novo no sistema, a
@@ -149,7 +152,7 @@ segue direto para a tela.
 Não. Ela não tem acesso aos dados da escola — só orienta sobre o funcionamento do sistema.
 
 **Ela pode fazer alguma coisa por mim, como lançar um pagamento?**
-Não. Ela apenas explica como fazer; a operação continua sendo sua.
+Ela pode abrir o formulário de chamado a seu pedido. Pagamentos e outras operações continuam sendo feitos por você.
 
 **Minhas conversas ficam gravadas?**
 O histórico vale para a sessão atual. Ao sair do sistema, a conversa é reiniciada.

@@ -87,3 +87,7 @@ Isso significa: abra o grupo **Financeiro** no menu lateral e clique em **Recebi
 | 30/07/2026 | Página criada. |
 | 21/08/2026 | Incluídas as seções **menu filtrado pelas permissões do perfil**, **tela inicial (Dashboard)** e **ajuda pela assistente virtual Talita**. |
 | 07/10/2026 | Busca do menu ignora acentos e maiúsculas; opção **Reset Financeiro do Aluno** (Master); endereço de login em **/login**. |
+
+## Abrir chamado
+
+Em qualquer tela do sistema, clique em **Abrir chamado** na barra superior (no celular, use o ícone de ajuda). Preencha o formulário e envie. Também é possível abrir o formulário pelo painel da Talita ou pedindo **abrir chamado** na conversa. O formulário depende da configuração do serviço de suporte pela administração.

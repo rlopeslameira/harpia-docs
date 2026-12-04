@@ -112,3 +112,9 @@ Grupos com contrato próprio:
   tokens de cor em `theme.css`.
 - **Processamentos pesados no cliente** (ex.: boletim), com plano de migração para services no servidor.
 - **Documentação do usuário como fonte da IA**: manual padronizado → índice local → RAG na API.
+
+## Abertura de chamados (BugControl)
+
+O layout autenticado do Harpia oferece um modal reutilizável, acessível pela barra superior e pela Talita. O widget do BugControl carrega um iframe e recebe um token novo a cada abertura. A API fornece `GET /bugcontrol-token`, protegido pela sessão da escola, e assina ES256 com identidade obtida do banco da escola; o `sub` combina escola e usuário. O token expira em 15 minutos.
+
+No backend, configure `BUGCONTROL_PUBLIC_KEY` e `BUGCONTROL_PRIVATE_KEY` (PEM PKCS8 P-256, exclusivamente no servidor). No build do frontend, configure `REACT_APP_BUGCONTROL_PUBLIC_KEY` com a mesma chave pública e `REACT_APP_BUGCONTROL_URL` com a origem HTTPS do BugControl (HTTP permitido apenas em localhost). Cadastre a origem exata do Harpia no canal do BugControl e disponibilize a respectiva chave pública de verificação. Frontend e API precisam ser publicados com essas configurações. A captura de URL e rota é feita pelo widget; evite incluir dados sensíveis nelas.
