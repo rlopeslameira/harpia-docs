@@ -95,3 +95,15 @@ Documentos-fonte fora deste repositório (Projeto "Harpia Educacional" no Claude
 - Impactos e restrições: formulários novos e revisados devem usar o componente; telas com barras em layout próprio
   migram conforme forem tocadas.
 
+## D-011 — Cabeçalho e largura padrão das telas
+- Data: 2026-12-05 · Status: Ativa · Origem: Rodrigo
+- Contexto: cada tela tinha um cabeçalho próprio (faixa azul com cor fixa, `<h5>` solto) e os relatórios
+  centralizavam o conteúdo numa coluna estreita.
+- Decisão: em todas as telas, cabeçalho com ícone redondo na cor primária, caminho em letra pequena acima
+  (ex.: "Relatórios › Financeiro"), título e linha de destaque embaixo, sem faixa colorida. Implementação padrão:
+  `SCPageHeader` (`harpia-ui/src/components/ui/pageHeader/`); ícone e caminho vêm do menu cadastrado para a rota
+  (`menuRotas.ts`, alimentado pelo `AppMenu`), podendo ser sobrescritos por props. O conteúdo ocupa toda a largura
+  da área da página (sem coluna centralizada).
+- Impactos e restrições: aplicado em todas as telas em 05/12/2026 (substituiu a faixa azul com `<h5>`).
+  Telas novas devem usar o componente. Relatórios usam via `SCRelatorioLayout`. Tela cuja rota não está no menu
+  mostra o ícone padrão e fica sem caminho.

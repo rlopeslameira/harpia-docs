@@ -110,6 +110,22 @@ Grupos com contrato próprio:
 - **Middlewares globais de normalização** (`UpperCase`, `SanitizeDates`) — impactam todo campo novo.
 - **Front: par lista + formulário** por entidade, design system `SC*` sobre PrimeReact + react-hook-form,
   tokens de cor em `theme.css`.
+- **Feedback de carregamento padronizado** (`harpia-ui/src/components/feedback/`): listas mantêm título/filtros e trocam
+  só a tabela por `SCTableSkeleton`; formulário carregando registro usa `SCFormSkeleton`; ações (gravar, processar,
+  relatório) e troca de rota usam `Loading` (overlay com `full`, prop `message`; `LoadingReport` é o mesmo visual);
+  spinner inline com `SCSpinner`. Não usar `pi-spinner`/`ProgressSpinner` avulsos nem `if (loading) return <Loading/>` em listas.
+- **Cabeçalho de tela**: `SCPageHeader` em todas as telas (ícone e caminho do menu via `menuRotas`); ver D-011.
+- **Telas de relatório** (`harpia-ui/src/components/report/`): `SCRelatorioLayout` monta cabeçalho, Filtros,
+  Configurações, `SCRelatorioActions`, prévia (skeleton + rolagem até ela) e diálogo do PDF; `useRelatorioPdf` gera o PDF
+  em `/gerarRelatorio` e libera o blob. Validação marca o campo (`setError`) e combos que falham geram aviso na tela.
+  Cabeçalho via `SCPageHeader` e conteúdo em largura total (ver D-011).
+  Toda tela de relatório tem duas seções: **Filtros** (só campos que restringem os dados) e **Organização**
+  (classificação, o que imprimir/exibir e Título); não aninhar Fieldset "Filtros" dentro de "Filtros".
+  Migradas (05/12/2026): Entrada de Caixa, Razão, Movimentação Financeira, Receitas x Despesas, Valores Acumulados,
+  Contas a Pagar, Outros Recebimentos, Receitas de Mensalidades, Previsão de Faturamento, Inadimplentes,
+  Funcionários, Turmas Regulares, Sintético por Código de Pagamento, Sintético por Aluno,
+  Alunos por Turma, Responsáveis, Diário de Classe e Frequência de Prova;
+  o Boletim (prévia HTML própria) e o Diário Financeiro (consulta) mantêm estrutura própria, mas com cabeçalho padrão.
 - **Processamentos pesados no cliente** (ex.: boletim), com plano de migração para services no servidor.
 - **Documentação do usuário como fonte da IA**: manual padronizado → índice local → RAG na API.
 
