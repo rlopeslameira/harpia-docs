@@ -27,11 +27,15 @@ Notas
 
 1. Abra **Instrumentos de Avaliação**.
 2. Selecione a **Turma**, a **Disciplina** e a **Matéria** (se houver).
-3. Selecione a **Avaliação** (etapa).
-4. Clique em **Pesquisar**.
-5. Para cada aluno, informe as notas dos instrumentos **IA1, IA2, ... IA6** e marque
-   **Fez Avaliação** quando aplicável. O **Total** é calculado.
-6. Clique em **Gravar**.
+3. Selecione a **Avaliação** (etapa). A lista de alunos é carregada automaticamente.
+4. Preencha os **Cabeçalhos IA1 a IA6** com o nome de cada instrumento (prova, trabalho,
+   participação etc.) e ajuste a **Fórmula de cálculo** se necessário.
+5. Para cada aluno, informe as notas dos instrumentos **IA1 a IA6** e ajuste **Fez avaliação?**
+   quando aplicável. O **Total** é recalculado a cada nota. Use **Enter** ou **↓** para ir à
+   próxima nota e **↑** para voltar.
+6. Use **Buscar aluno** para localizar um aluno pelo nome, matrícula ou número de ordem.
+7. Clique em **Gravar**. Se houver linhas alteradas ainda não gravadas, **Descartar** recarrega
+   a lista e confirma a perda das alterações.
 
 ---
 
@@ -43,10 +47,13 @@ Notas
 | Selecione a Disciplina | Disciplina |
 | Selecione a Matéria | Matéria (quando aplicável) |
 | Selecione a Avaliação | Etapa avaliativa |
-| Ordem / Matrícula / Nome | Identificação do aluno |
+| Cabeçalhos IA1 … IA6 | Nome de cada instrumento (prova, trabalho etc.) |
+| Fórmula de cálculo | SOMA, MEDIA, MEDIA_ARITMETICA ou fórmula com IA1..IA6 |
+| Buscar aluno | Localiza aluno por nome, matrícula ou número de ordem |
+| Ordem / Aluno | Identificação do aluno (nome e matrícula) |
 | IA1 … IA6 | Notas dos instrumentos de avaliação |
 | Total | Soma/composição dos instrumentos |
-| Fez Avaliação | Indica se o aluno realizou a avaliação |
+| Fez avaliação? | Indica se o aluno realizou a avaliação |
 
 ---
 
@@ -54,8 +61,8 @@ Notas
 
 | Botão | O que faz |
 |-------|-----------|
-| **Pesquisar** | Lista os alunos |
-| **Gravar** | Salva as notas dos instrumentos |
+| **Descartar** | Recarrega a lista e descarta linhas alteradas não gravadas |
+| **Gravar** | Salva as notas dos instrumentos das linhas alteradas |
 
 ---
 
@@ -75,8 +82,11 @@ Notas
 
 ## Mensagens do sistema
 
-- *"Selecione Turma!"* / *"Selecione Disciplina!"* / *"Selecione Materia!"* / *"Selecione Avaliação!"*
-- *"Erro ao salvar o registro"*
+- *"Selecione {turma, disciplina, matéria, avaliação} para listar os alunos."* — falta algum filtro.
+- *"Preencha ao menos um cabeçalho."* — é necessário nomear pelo menos um instrumento.
+- *"Corrija as notas destacadas em vermelho antes de gravar."* — nota inválida.
+- *"{n} linha(s) alterada(s) — ainda não gravado"* — há alterações pendentes.
+- *"Descartar alterações?"* — confirmação ao trocar a seleção ou usar Descartar com pendências.
 
 ---
 
@@ -85,11 +95,12 @@ Notas
 ```mermaid
 flowchart TD
     A[Selecionar turma, disciplina, matéria] --> B[Selecionar avaliação]
-    B --> C[Pesquisar]
-    C --> D[Lançar IA1..IA6 por aluno]
-    D --> E[Total calculado]
-    E --> F[Gravar]
-    F --> G[Compõe a nota da avaliação]
+    B --> C[Lista de alunos carregada]
+    C --> D[Preencher cabeçalhos e fórmula]
+    D --> E[Lançar IA1..IA6 por aluno]
+    E --> F[Total calculado]
+    F --> G[Gravar]
+    G --> H[Compõe a nota da avaliação]
 ```
 
 ---
@@ -116,8 +127,8 @@ Não. Use apenas os instrumentos que a disciplina realmente utiliza.
 
 ## Prints
 
-- [ ] Seleção de turma/disciplina/avaliação.
-- [ ] Grade com IA1..IA6 e Total.
+- [ ] Seleção de turma/disciplina/avaliação e lista de alunos.
+- [ ] Cabeçalhos IA1..IA6, fórmula e grade com notas e Total.
 
 ---
 
@@ -126,3 +137,4 @@ Não. Use apenas os instrumentos que a disciplina realmente utiliza.
 | Data | Alteração |
 |------|-----------|
 | 30/07/2026 | Página criada. |
+| 05/12/2026 | Tela alinhada ao padrão de Lançamento por Turma: carga automática, busca de alunos, cabeçalhos/fórmula, pendências e Descartar. |

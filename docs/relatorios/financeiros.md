@@ -47,7 +47,7 @@ Mostra, por dia e por fonte, o que **entrou**, o que **saiu**, as **transferênc
 2. Informe o **Período (Data do Disponível)** — obrigatório, no máximo **366 dias**.
 3. Se quiser, escolha o **Operador** (vale só para os lançamentos) e marque **Exibir no resumo de saldos somente as fontes habilitadas**.
 4. Em **Visualização**, escolha **Classificado por**: *Ordem de lançamento*, *Nº do Recibo*, *Nome* ou *Matrícula*, e digite um **Título** personalizado (opcional).
-5. Clique em **Visualizar**. A prévia mostra os lançamentos (colunas Rec/Doc, Operador, Nome, Referente, Fonte, Forma Pagto, Entrada e Saída), o quadro de **totais por forma** (Dinheiro, Baixa Automática, Cheque, Cartão, Outros e Transferência entre Fontes) e o **Resumo de saldos** (Sdo. Inicial, Entradas, Transf. Fonte, Saídas, Transf. Fonte, Sdo. Final e Sdo. Ajustado).
+5. Clique em **Visualizar**. A prévia mostra os lançamentos (colunas Rec/Doc, Operador, Nome, Referente, Fonte, Forma Pagto, Entrada e Saída), o quadro de **totais por forma** (Dinheiro, Cartão e Transferência entre Fontes — esta última só quando houver movimento) e o **Resumo de saldos** (Sdo. Inicial, Entradas, Transf. Fonte, Saídas, Transf. Fonte, Sdo. Final e Sdo. Ajustado).
 6. Use **Imprimir** (PDF) ou **Excel** (planilha com 3 abas: Lançamentos, Totais e Resumo de Saldos). Os botões aparecem depois de visualizar; mudar qualquer filtro limpa a prévia e é preciso **Visualizar** de novo.
 
 :::warning Dias sem saldo processado

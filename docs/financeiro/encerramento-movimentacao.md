@@ -26,7 +26,7 @@ Financeiro
 ## Como utilizar
 
 1. Abra **Encerramento de Movimentação**.
-2. Informe **Data Inicial** e **Data Final** do período.
+2. Informe o **Período** (Data Inicial e Data Final).
 3. Clique em **Encerrar Movimentação**.
 4. Aguarde a confirmação *"Movimentação encerrada com sucesso!"*.
 
@@ -36,8 +36,7 @@ Financeiro
 
 | Campo | Descrição | Obrigatório |
 |-------|-----------|-------------|
-| Data Inicial | Início do período | Sim |
-| Data Final | Fim do período | Sim |
+| Período | Intervalo de datas (inicial e final) para o encerramento | Sim |
 
 ---
 
@@ -58,6 +57,7 @@ Financeiro
 ## Regras importantes
 
 - O intervalo tem um limite máximo — o sistema avisa se ele for excedido (*"O intervalo não pode ser maior que ..."*).
+- Não é permitido encerrar movimentação em data posterior a hoje.
 - Datas inválidas são bloqueadas.
 
 ---
