@@ -30,9 +30,11 @@ Notas
 3. Selecione a **Avaliação** (etapa). A lista de alunos é carregada automaticamente.
 4. Preencha os **Cabeçalhos IA1 a IA6** com o nome de cada instrumento (prova, trabalho,
    participação etc.) e ajuste a **Fórmula de cálculo** se necessário.
-5. Para cada aluno, informe as notas dos instrumentos **IA1 a IA6** e ajuste **Fez avaliação?**
-   quando aplicável. O **Total** é recalculado a cada nota. Use **Enter** ou **↓** para ir à
-   próxima nota e **↑** para voltar.
+5. Para cada aluno, informe as notas dos instrumentos **IA1 a IA6**. Só ficam liberadas as colunas
+   cujo cabeçalho está preenchido. Ao digitar uma nota, **Fez avaliação?** passa para **Sim**
+   automaticamente; ajuste-o quando aplicável. O **Total** é recalculado a cada nota.
+   Use **Enter** ou **↓** para descer ao próximo aluno, **↑** para subir e **←**/**→** para
+   trocar de instrumento na mesma linha.
 6. Use **Buscar aluno** para localizar um aluno pelo nome, matrícula ou número de ordem.
 7. Clique em **Gravar**. Se houver linhas alteradas ainda não gravadas, **Descartar** recarrega
    a lista e confirma a perda das alterações.
@@ -62,7 +64,7 @@ Notas
 | Botão | O que faz |
 |-------|-----------|
 | **Descartar** | Recarrega a lista e descarta linhas alteradas não gravadas |
-| **Gravar** | Salva as notas dos instrumentos das linhas alteradas |
+| **Gravar** | Salva as notas e o **Fez avaliação?** selecionado das linhas alteradas |
 
 ---
 
@@ -76,7 +78,10 @@ Notas
 
 - **Turma**, **Disciplina** e **Avaliação** são obrigatórias; matéria é obrigatória se houver.
 - A forma como IA1..IA6 compõem o total depende das **Configurações de Avaliações/Fórmulas**.
-- Nota máxima por instrumento conforme a configuração (padrão até 10,00).
+- Nota máxima por instrumento conforme **Nota Máxima na Avaliação** (Configurações de Secretaria);
+  sem configuração, até 10,00.
+- Coluna IA sem cabeçalho fica sem título e não aceita nota.
+- Apagar todas as notas do aluno volta **Fez avaliação?** para **Sem lançamento** (exceto **Ignorar**).
 
 ---
 
@@ -138,3 +143,4 @@ Não. Use apenas os instrumentos que a disciplina realmente utiliza.
 |------|-----------|
 | 30/07/2026 | Página criada. |
 | 05/12/2026 | Tela alinhada ao padrão de Lançamento por Turma: carga automática, busca de alunos, cabeçalhos/fórmula, pendências e Descartar. |
+| 07/12/2026 | Fez avaliação? automático ao digitar nota, colunas liberadas só com cabeçalho, navegação por setas, nota máxima pelo parâmetro do período e gravação do Fez avaliação? selecionado. |
