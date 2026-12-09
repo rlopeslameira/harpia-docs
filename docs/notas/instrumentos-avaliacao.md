@@ -27,8 +27,10 @@ Notas
 
 1. Abra **Instrumentos de Avaliação**.
 2. Selecione a **Turma**, a **Disciplina** e a **Matéria** (se houver).
-3. Selecione a **Avaliação** (etapa).
-4. Clique em **Pesquisar**.
+3. Selecione a **Avaliação** (etapa). O combo mostra apenas as avaliações previstas no parâmetro
+   **Quantidade de Avaliações** do período (ex.: com 5 avaliações, não aparece AVA6).
+4. Clique em **Pesquisar**. São listados **todos os alunos matriculados da turma**, mesmo os que ainda
+   não têm boletim processado para a disciplina/matéria.
 5. Para cada aluno, informe as notas dos instrumentos **IA1, IA2, ... IA6** e marque
    **Fez Avaliação** quando aplicável. O **Total** é calculado.
 6. Clique em **Gravar**.
@@ -68,8 +70,19 @@ Notas
 ## Regras importantes
 
 - **Turma**, **Disciplina** e **Avaliação** são obrigatórias; matéria é obrigatória se houver.
-- A forma como IA1..IA6 compõem o total depende das **Configurações de Avaliações/Fórmulas**.
+- A **Fórmula de cálculo** inicial vem do parâmetro **Fórmula dos Instrumentos de Avaliação**
+  (Configurações de Secretaria), que tem três opções:
+  | Palavra na fórmula | Como o Total é calculado |
+  |--------------------|--------------------------|
+  | `SOMA` | Soma das notas dos instrumentos |
+  | `MEDIA` | Soma das notas **÷ 6** (média por 6) |
+  | `MEDIA_ARITMETICA` | Soma das notas **÷ quantidade de notas lançadas** |
+- Também é possível digitar uma fórmula própria com `IA1`..`IA6` (com apoio da assessoria Path).
 - Nota máxima por instrumento conforme a configuração (padrão até 10,00).
+- **Cabeçalhos sugeridos:** quando ainda não há nenhum lançamento de instrumentos para a
+  turma/disciplina/matéria/avaliação selecionada, os cabeçalhos IA1..IA6 vêm preenchidos com os
+  **cabeçalhos padrão do Cadastro de Turmas**. Eles podem ser alterados antes de gravar. Depois do
+  primeiro lançamento, valem os cabeçalhos gravados.
 
 ---
 
@@ -126,3 +139,5 @@ Não. Use apenas os instrumentos que a disciplina realmente utiliza.
 | Data | Alteração |
 |------|-----------|
 | 30/07/2026 | Página criada. |
+| 03/12/2026 | Lista todos os matriculados da turma (mesmo sem boletim processado); combo de avaliação limitado pelo parâmetro de quantidade; fórmula inicial vem do parâmetro de secretaria (Soma, Média/6 ou Média Aritmética). |
+| 09/12/2026 | Cabeçalhos IA1..IA6 sugeridos a partir do Cadastro de Turmas quando ainda não há lançamento. |

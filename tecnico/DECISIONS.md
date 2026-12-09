@@ -188,7 +188,10 @@ Documentos-fonte fora deste repositório (Projeto "Harpia Educacional" no Claude
   mesma linha com `Emitido por: <OPERADOR>` (referência: `src/templates/razao.ts` e
   `src/templates/receitas_despesas.ts`). Exemplo:
   `Filtros: Baixas: Todas | Operador: Todos | Classificado por: Ordem de lançamento | Abastece MeuCaixa: Não | Sangria: Não   Emitido por: EDUARDO`
+- Complemento (2026-12-03): filtros, períodos de consulta, ordenações e opções de impressão **não devem aparecer no
+  cabeçalho**. O cabeçalho fica reservado à identificação da escola, ao nome do relatório, ao título livre e aos dados
+  de emissão/paginação; todos os parâmetros utilizados ficam somente no rodapé em linha única. Os templates existentes
+  foram migrados, incluindo os blocos antigos `DADOS SELECIONADOS` e a listagem de boletim em HTML.
 - Impactos e restrições: obrigatório em novos relatórios e em revisões de templates existentes (`harpia-ui/CLAUDE.md` e
-  `harpia-ui/.agents/rules/relatorios-rodape-filtros.md`). Templates existentes que ainda usam `DADOS SELECIONADOS`
-  (`inadimplentes.ts`, `lancamentos_entrada_caixa.ts`, `previsao_faturamento.ts`, `receitas_mensalidades.ts`,
-  `relacao_contas_a_pagar.ts`, `relacao_outros_recebimentos.ts`) podem ser migrados sob demanda.
+  `harpia-ui/.agents/rules/relatorios-rodape-filtros.md`). Cabeçalhos de grupos dentro do corpo (por exemplo, turma ou
+  disciplina de cada bloco) continuam sendo identificação dos dados, não o cabeçalho geral do relatório.

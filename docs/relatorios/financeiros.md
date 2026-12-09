@@ -50,6 +50,8 @@ Mostra, por dia e por fonte, o que **entrou**, o que **saiu**, as **transferênc
 5. Clique em **Visualizar**. A prévia mostra os lançamentos (colunas Rec/Doc, Operador, Nome, Referente, Fonte, Forma Pagto, Entrada e Saída), o quadro de **totais por forma** (Dinheiro, Baixa Automática, Cheque, Cartão, Outros e Transferência entre Fontes) e o **Resumo de saldos** (Sdo. Inicial, Entradas, Transf. Fonte, Saídas, Transf. Fonte, Sdo. Final e Sdo. Ajustado).
 6. Use **Imprimir** (PDF) ou **Excel** (planilha com 3 abas: Lançamentos, Totais e Resumo de Saldos). Os botões aparecem depois de visualizar; mudar qualquer filtro limpa a prévia e é preciso **Visualizar** de novo.
 
+No PDF, os filtros aplicados (Operador, Classificado por e Somente fontes habilitadas) saem em **linha única ao final do relatório**, junto de quem emitiu — não no cabeçalho.
+
 :::warning Dias sem saldo processado
 Se algum dia do período não tiver o saldo processado, o resumo de saldos é trocado pelo aviso
 *"Dias sem saldo processado: dd/mm/aaaa, …"* pedindo para executar o
@@ -101,17 +103,17 @@ Mostra, para o período letivo selecionado, **quantos alunos há em cada código
 1. Abra **Relatórios → Financeiro → Sintético por Código de Pagamento**.
 2. Em **Exibir**, escolha *Somente códigos desabilitados*, *Somente códigos habilitados* (já vem marcado) ou *Todos os códigos*.
 3. Se quiser, marque **Somente com alunos matriculados** (esconde os códigos sem nenhum aluno *Matriculado*) e digite um **Título** para o cabeçalho do PDF.
-4. Clique em **Gerar Relatório**. A prévia lista cada código com as colunas **Fichado**, **Matríc**, **Cancel**, **Aband**, **Transf**, **Tranc** e **Total**, e o **TOTAL** no fim.
+4. Clique em **Gerar Relatório**. A prévia lista cada código com as colunas **Matríc**, **Cancel**, **Aband**, **Transf**, **Tranc**, **Registrado** e **Total**, e o **TOTAL** no fim.
 5. Use **Imprimir** (PDF) ou **Excel** (planilha com os mesmos dados). Os botões aparecem depois de gerar; mudar **Exibir** ou **Somente com alunos matriculados** limpa a prévia.
 
 | Coluna | Situação do aluno no período |
 |---|---|
-| Fichado | Registrado |
 | Matríc | Matriculado |
 | Cancel | Cancelado |
 | Aband | Abandono |
 | Transf | Transferido (inclui *Transferido - final de ano*) |
 | Tranc | Trancado |
+| Registrado | Registrado (antes exibido como *Fichado*) |
 | Total | Soma das colunas acima |
 
 Alunos com situação *Não renovou* não entram em nenhuma coluna nem no **Total**. No Harpia não existe pré-matrícula, por isso não há coluna *Pré-Mat*. Os códigos são os do **Ano** do período selecionado.
