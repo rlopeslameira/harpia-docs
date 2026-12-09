@@ -103,6 +103,9 @@ Grupos com contrato próprio:
 - Schema de referência: `path-api/estruturaBD.sql`. Alterações via scripts SQL idempotentes em
   `database/scripts/`, aplicados manualmente em cada banco. Migrations do Adonis praticamente não são usadas.
 - Transações usadas pontualmente em operações financeiras/acadêmicas de várias etapas.
+- `MateriaCodigo` "sem matéria" aparece como `''` **ou** `NULL` (ex.: `Boletim`, `InstrumentoAvaliacao`). Filtros e
+  JOINs por matéria devem tratar os dois como equivalentes (`IS NULL OR = ''`) quando o valor recebido for vazio;
+  nunca comparar com `= NULL` (um parâmetro ausente no knex vira `= NULL` e não casa nada).
 
 ## Padrões arquiteturais existentes
 
