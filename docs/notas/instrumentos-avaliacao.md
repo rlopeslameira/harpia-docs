@@ -70,6 +70,10 @@ Notas
 ## Regras importantes
 
 - **Turma**, **Disciplina** e **Avaliação** são obrigatórias; matéria é obrigatória se houver.
+- Só aparecem as turmas e disciplinas com **Lançamento das notas via Instrumento de Avaliação** marcado em
+  **Oferta de Disciplina**.
+- No **processamento do boletim**, a nota da avaliação dessas disciplinas passa a ser o **Total** gravado aqui
+  (aluno sem lançamento fica com a nota em branco no boletim).
 - A **Fórmula de cálculo** inicial vem do parâmetro **Fórmula dos Instrumentos de Avaliação**
   (Configurações de Secretaria), que tem três opções:
   | Palavra na fórmula | Como o Total é calculado |
@@ -141,3 +145,4 @@ Não. Use apenas os instrumentos que a disciplina realmente utiliza.
 | 30/07/2026 | Página criada. |
 | 03/12/2026 | Lista todos os matriculados da turma (mesmo sem boletim processado); combo de avaliação limitado pelo parâmetro de quantidade; fórmula inicial vem do parâmetro de secretaria (Soma, Média/6 ou Média Aritmética). |
 | 09/12/2026 | Cabeçalhos IA1..IA6 sugeridos a partir do Cadastro de Turmas quando ainda não há lançamento. |
+| 11/12/2026 | Só turmas/disciplinas marcadas para Instrumento na Oferta de Disciplina; o Total vira a nota no processamento do boletim. |

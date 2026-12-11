@@ -35,6 +35,8 @@ Tabelas
 5. Repita para as demais disciplinas da turma.
 6. Para reaproveitar, use **Copiar disciplinas** em uma turma e **Colar disciplinas** em outra.
 7. Marque **Disciplina Concluída** quando aplicável.
+   Deixe marcado **Lançamento das notas via Instrumento de Avaliação** se as notas da disciplina forem
+   lançadas em **Notas → Instrumentos de Avaliação**; desmarque para lançar em **Notas por Turma/Aluno**.
 8. Clique em **Gravar**.
 
 ---
@@ -52,6 +54,7 @@ Tabelas
 | Professor(a) | Professor responsável | Não | Pode haver mais de um |
 | Matérias | Matérias da disciplina | Condicional | Quando a disciplina tem matérias |
 | Disciplina Concluída | Marca a disciplina como concluída | Não | |
+| Lançamento das notas via Instrumento de Avaliação | Define onde as notas da disciplina são lançadas | Não | Vem marcado em disciplina nova. Coluna **Instrumento** na lista |
 
 ---
 
@@ -86,6 +89,12 @@ Colunas: **Código**, **Descrição da Turma**, **Disciplinas**, **Matérias**, 
 - A oferta depende de **turma**, **disciplinas** e **professores** já cadastrados.
 - Disciplinas com **matérias** precisam ter o **cálculo informado** — o sistema avisa se faltar.
 - O **Controle de Frequência** na oferta determina se aquela disciplina registra faltas na turma.
+- **Lançamento das notas via Instrumento de Avaliação:**
+  - **Marcado:** a disciplina aparece em **Instrumentos de Avaliação** e **não** aparece em Notas por Turma/Aluno.
+    No processamento do boletim, a nota da avaliação é a **Média do Instrumento** (aluno sem Instrumento
+    lançado fica com a nota em branco).
+  - **Desmarcado:** as notas são lançadas em Notas por Turma/Aluno, como sempre.
+  - Disciplinas novas vêm **marcadas**. Disciplinas que já existiam antes desta opção ficaram **desmarcadas**.
 
 ---
 
@@ -156,3 +165,4 @@ Ela precisa estar **ofertada** na turma e com **lançamento de notas** habilitad
 | Data | Alteração |
 |------|-----------|
 | 30/07/2026 | Página criada. |
+| 11/12/2026 | Opção "Lançamento das notas via Instrumento de Avaliação" por disciplina. |

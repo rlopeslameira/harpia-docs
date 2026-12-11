@@ -76,6 +76,8 @@ para matérias, o **tipo de cálculo** da disciplina (Soma ou Média).
 ## Regras importantes
 
 - Só aparecem alunos com situação **Matriculado**.
+- Disciplinas marcadas com **Lançamento das notas via Instrumento de Avaliação** (Oferta de Disciplina)
+  **não aparecem aqui**: as notas delas são lançadas em **Notas → Instrumentos de Avaliação**.
 - **A nota máxima permitida é 10,00**; notas negativas ou com letras não são aceitas.
 - Digitar uma nota marca **Fez avaliação? = Sim**. Apagar a nota volta para **Sem lançamento**.
 - **Não** grava a nota 0. **Sem lançamento** deixa a nota em branco. **Ignorar** mantém a nota como está.
@@ -147,3 +149,4 @@ Não. Aqui você lança a turma toda; para ajustes pontuais use [Notas por Aluno
 |------|-----------|
 | 30/07/2026 | Página criada. |
 | 02/11/2026 | Novo layout: seleção em painel, busca de aluno, navegação por teclado, gravação só dos alterados e regra de "Fez avaliação?". |
+| 11/12/2026 | Disciplinas lançadas por Instrumento de Avaliação deixam de aparecer. |

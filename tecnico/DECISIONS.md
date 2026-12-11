@@ -195,3 +195,21 @@ Documentos-fonte fora deste repositório (Projeto "Harpia Educacional" no Claude
 - Impactos e restrições: obrigatório em novos relatórios e em revisões de templates existentes (`harpia-ui/CLAUDE.md` e
   `harpia-ui/.agents/rules/relatorios-rodape-filtros.md`). Cabeçalhos de grupos dentro do corpo (por exemplo, turma ou
   disciplina de cada bloco) continuam sendo identificação dos dados, não o cabeçalho geral do relatório.
+
+## D-016 — Lançamento de notas por Instrumento de Avaliação definido na Oferta de Disciplina
+- Data: 2026-12-11 · Status: **Ativa** · Origem: pedido direto do Rodrigo
+- Contexto: as notas lançadas em Instrumentos de Avaliação ficavam só em `InstrumentoAvaliacao` e o processamento
+  do boletim lia apenas `Boletim.Nota*`. Não havia como dizer por qual tela cada disciplina da turma é lançada.
+- Decisão:
+  - Nova coluna `OfertaDisciplina.LancaInstrumento` `TINYINT(1)` (1 = Instrumento de Avaliação; 0 = Notas por
+    Turma/Aluno). Registros existentes ficam **0**; novos nascem **1** (DEFAULT 1). Script:
+    `path-api/database/scripts/2026-12-11_oferta_disciplina_lanca_instrumento.sql` (+ migration equivalente).
+  - Instrumentos de Avaliação lista só turmas/disciplinas marcadas; Notas por Turma/Aluno, só as desmarcadas.
+  - Processamento do boletim (servidor e navegador, `aplicarNotasInstrumento` no cálculo compartilhado): nas
+    disciplinas marcadas, os campos da avaliação processada (`camposNotaProcessamento`, ex. NotaB2 + NotaRI)
+    recebem `InstrumentoAvaliacao.Media` (aluno + turma + disciplina + matéria, '' = NULL); sem registro → **null**.
+    O valor é gravado no `Boletim` (linhas de disciplina e de matéria). Avaliações anteriores não são reescritas:
+    alteração em Instrumento antigo exige reprocessar aquela avaliação.
+- Impactos e restrições: aplicar o script em todos os bancos de escola antes do deploy; front e API publicados
+  juntos (o lote do modo navegador ganhou `Alunos[].Materias`, validado pela API). Banco sem a coluna = tudo 0
+  (comportamento anterior). Registros repetidos no Instrumento: vale o de maior `InstrumentoAvaliacaoId`.

@@ -79,6 +79,8 @@ aluno, útil quando o aluno não realizou determinada etapa.
 
 - **A nota máxima permitida é 10,00.**
 - Disciplinas com matérias exigem a seleção da matéria.
+- Disciplinas marcadas com **Lançamento das notas via Instrumento de Avaliação** (Oferta de Disciplina)
+  **não aparecem aqui**: as notas delas são lançadas em **Notas → Instrumentos de Avaliação**.
 
 ---
 
@@ -134,3 +136,4 @@ Sim, a tela contempla **Turma Auxiliar** e **Turma Secundária** do aluno.
 | Data | Alteração |
 |------|-----------|
 | 30/07/2026 | Página criada. |
+| 11/12/2026 | Disciplinas lançadas por Instrumento de Avaliação deixam de aparecer. |

@@ -82,6 +82,10 @@ Para turmas auxiliares, use **Boletim → Processamento Auxiliar** (mesmo funcio
 - É obrigatório selecionar **Curso** e **Avaliação**.
 - O processamento usa as **notas e a frequência já lançadas** — lance tudo antes de processar.
 - O boletim pode ser **reprocessado** a qualquer momento após ajustes.
+- Disciplinas com **Lançamento das notas via Instrumento de Avaliação** marcado (Oferta de Disciplina): a nota
+  da avaliação processada vem do **Total do Instrumento de Avaliação** e é gravada no boletim. Aluno sem
+  Instrumento lançado fica com a nota **em branco**. Se o Instrumento de uma avaliação anterior for alterado,
+  **reprocesse aquela avaliação**.
 - Antes de processar, o sistema **confere a configuração** do período (layout do boletim, fórmulas,
   fórmula de frequência). Se faltar algo, **nada é gravado** e a mensagem indica o que corrigir.
 - Cada aluno também é conferido antes de o boletim dele ser refeito. Se houver problema (por exemplo,
@@ -202,6 +206,7 @@ Funciona igual, mas para as **turmas auxiliares**.
 | Data | Alteração |
 |------|-----------|
 | 30/07/2026 | Página criada. |
+| 11/12/2026 | Nota das disciplinas lançadas por Instrumento de Avaliação vem do Instrumento. |
 | 06/11/2026 | Inclusão automática das disciplinas da oferta que faltam no boletim dos alunos matriculados. |
 | 06/11/2026 | Tela reformulada: lista de turmas automática, coluna Situação, seleção pela linha e das turmas com falha, escolha de navegador/servidor, acompanhamento do processamento e barra de ações fixa. |
 | 31/10/2026 | Validação da configuração e dos alunos antes de processar; lista de alunos não processados; avisos de fórmula; "Último Processamento" só com sucesso; preservação do "não fez a prova"; média de matérias só com notas lançadas; AND/OR/NOT nas fórmulas. |
